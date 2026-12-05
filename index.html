@@ -1,0 +1,707 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>UTN.BA-SCD</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: estructura institucional de frba.utn.edu.ar (barra superior, cabecera con menú, banda de portada, contenido + lateral, pie en columnas) con la paleta del logo SCD */
+:root{
+  --olive:#46532F; --olive-deep:#343F22; --olive-soft:#E9ECE2;
+  --red:#C62233; --ink:#16180F; --muted:#5D6352;
+  --bg:#F6F7F3; --surface:#FFFFFF; --line:#D9DDD0;
+  --on-olive:#FFFFFF; --link:#46532F;
+  --f-display:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --olive:#5E6E40; --olive-deep:#2A331B; --olive-soft:#262C1C;
+  --red:#E5505E; --ink:#ECEFE4; --muted:#A9B09A;
+  --bg:#141710; --surface:#1C2016; --line:#343B29; --on-olive:#FFFFFF; --link:#B9C99A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --olive:#5E6E40; --olive-deep:#2A331B; --olive-soft:#262C1C;
+  --red:#E5505E; --ink:#ECEFE4; --muted:#A9B09A;
+  --bg:#141710; --surface:#1C2016; --line:#343B29; --on-olive:#FFFFFF; --link:#B9C99A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+h2{font-size:1.45rem;font-weight:700}
+h3{font-size:1.08rem;font-weight:700}
+.eyebrow{font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+p{margin:0}
+.prose{max-width:68ch;display:grid;gap:14px}
+
+/* barra superior */
+.topbar{background:var(--olive-deep);color:var(--on-olive);font-family:var(--f-display);font-size:.74rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:38px;flex-wrap:wrap}
+.topbar a{color:var(--on-olive);text-decoration:none;opacity:.88}
+.topbar a:hover{opacity:1;text-decoration:underline}
+.topbar .links{display:flex;gap:18px;flex-wrap:wrap}
+.search{display:flex;align-items:center;gap:6px}
+.search input{font:inherit;text-transform:none;letter-spacing:0;font-weight:400;font-family:var(--f-body);font-size:.9rem;border:0;border-radius:2px;padding:4px 8px;width:180px;max-width:42vw;background:rgba(255,255,255,.14);color:var(--on-olive)}
+.search input::placeholder{color:rgba(255,255,255,.7)}
+
+/* cabecera */
+header.site{background:var(--surface);border-bottom:4px solid var(--olive);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);min-width:0}
+.brand svg{width:54px;height:54px;flex:none}
+.wordmark{font-family:var(--f-display);font-weight:800;font-size:1.55rem;letter-spacing:-.01em;line-height:1}
+.wordmark .ba{color:var(--red)} .wordmark .scd{color:var(--olive)}
+:root[data-theme="dark"] .wordmark .scd{color:#B9C99A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wordmark .scd{color:#B9C99A}}
+.brand small{display:block;font-family:var(--f-display);font-weight:700;font-size:.72rem;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+nav.main ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px}
+nav.main a{display:block;padding:10px 11px;font-family:var(--f-display);font-weight:700;font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:3px solid transparent}
+nav.main a:hover{color:var(--red)}
+nav.main a[aria-current="page"]{border-bottom-color:var(--red);color:var(--olive)}
+:root[data-theme="dark"] nav.main a[aria-current="page"]{color:#B9C99A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) nav.main a[aria-current="page"]{color:#B9C99A}}
+.menu-btn{display:none;font:700 .8rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;background:var(--olive);color:var(--on-olive);border:0;padding:10px 14px;border-radius:2px;cursor:pointer}
+@media (max-width:1060px){
+  .menu-btn{display:block}
+  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:4px solid var(--olive)}
+  nav.main[data-open="false"]{display:none}
+  nav.main ul{flex-direction:column;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  nav.main a{border-bottom:1px solid var(--line)}
+}
+@media (max-width:420px){.wordmark{font-size:1.25rem}.brand svg{width:44px;height:44px}.brand small{font-size:.64rem}}
+
+/* banda de portada */
+.band{background:var(--olive);color:var(--on-olive);position:relative;overflow:hidden}
+.band .wrap{padding-block:34px;display:grid;gap:10px;position:relative}
+.band .eyebrow{color:#FFD5D9}
+.band p{max-width:62ch;opacity:.92}
+.crumbs{font-size:.85rem;opacity:.85}
+.crumbs a{color:var(--on-olive)}
+.band svg.mark{position:absolute;right:-40px;top:50%;transform:translateY(-50%);width:300px;height:300px;opacity:.09}
+
+main .wrap{padding-block:36px 56px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.stack{display:grid;gap:28px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:22px}
+.panel h2{margin-bottom:12px}
+
+/* tarjetas de acceso (home) */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.tile{display:grid;gap:6px;align-content:start;padding:18px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--olive);text-decoration:none;color:var(--ink);border-radius:2px;transition:border-color .15s,transform .15s}
+.tile:hover{border-top-color:var(--red);transform:translateY(-2px)}
+.tile span{font-size:.93rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+
+/* lateral */
+aside{display:grid;gap:20px;min-width:0}
+aside h3{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--olive);border-bottom:2px solid var(--olive);padding-bottom:6px;margin-bottom:12px}
+:root[data-theme="dark"] aside h3{color:#B9C99A;border-color:#5E6E40}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) aside h3{color:#B9C99A}}
+.next{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}
+.date-chip{background:var(--red);color:#fff;text-align:center;border-radius:2px;padding:6px 0;font-family:var(--f-display);line-height:1.05}
+.date-chip b{display:block;font-size:1.6rem;font-weight:800}
+.date-chip i{font-style:normal;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.muted{color:var(--muted);font-size:.93rem}
+.quick{list-style:none;margin:0;padding:0;display:grid}
+.quick a{display:block;padding:8px 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.quick a:hover{color:var(--red)}
+
+/* personas */
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.person{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:20px;display:grid;gap:8px;align-content:start}
+.avatar{width:58px;height:58px;border-radius:50%;background:var(--olive-soft);color:var(--olive);display:grid;place-items:center;font:800 1.1rem var(--f-display);border:2px solid var(--olive)}
+:root[data-theme="dark"] .avatar{color:#B9C99A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .avatar{color:#B9C99A}}
+.role{font-family:var(--f-display);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:6px;justify-self:start;font:700 .78rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:8px 14px;border-radius:2px;background:var(--olive);color:var(--on-olive);border:0;cursor:pointer}
+.btn:hover{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--link);border:1.5px solid var(--olive)}
+.btn.ghost:hover{background:var(--olive);color:var(--on-olive)}
+
+/* tablas */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;background:var(--olive-soft);color:var(--ink)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font:700 .68rem var(--f-display);letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.pill.done{background:var(--olive-soft);color:var(--muted)}
+.pill.next{background:var(--red);color:#fff}
+.pill.up{border:1.5px solid var(--olive);color:var(--link)}
+tr.is-next td{background:color-mix(in srgb,var(--red) 8%,transparent)}
+
+/* reglamento */
+ol.atrib{margin:0;padding-left:1.4em;display:grid;gap:8px;max-width:72ch}
+ol.atrib li::marker{font-family:var(--f-display);font-weight:700;color:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.fact{border-left:4px solid var(--olive);padding:4px 0 4px 14px}
+.fact b{display:block;font-family:var(--f-display);font-size:1.4rem;color:var(--olive)}
+:root[data-theme="dark"] .fact b{color:#B9C99A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .fact b{color:#B9C99A}}
+
+/* comisiones y formularios */
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 18px}
+.row p{color:var(--muted);font-size:.94rem}
+.code{font-family:var(--f-display);font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+@media (max-width:560px){.row{grid-template-columns:1fr}}
+
+/* próximamente */
+.soon{display:grid;gap:16px;justify-items:start;background:var(--surface);border:1px dashed var(--olive);border-radius:3px;padding:28px}
+.soon fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;width:100%;opacity:.55}
+.soon label{display:grid;gap:4px;font-size:.85rem;font-weight:600}
+.soon input,.soon select{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:3px;font-weight:600;z-index:50}
+
+a.doc{display:inline-flex;align-items:center;gap:4px;font:700 .72rem var(--f-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:4px 9px;border:1.5px solid var(--olive);border-radius:2px;color:var(--link);white-space:nowrap}
+a.doc:hover{background:var(--olive);color:var(--on-olive)}
+td .muted{font-size:.85rem;white-space:nowrap}
+.table-wrap th{padding:10px 9px;line-height:1.25}
+.table-wrap td{padding:10px 9px}
+.table-wrap td.num{font-size:.92rem}
+a[data-go]{cursor:pointer}
+.com-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.com-head h2{margin:0}
+.com-grid{display:grid;grid-template-columns:1fr;gap:20px;margin-top:14px}
+ul.plain{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
+ul.plain.dots li{padding-left:16px;position:relative}
+ul.plain.dots li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--red)}
+td.muted-cell{color:var(--muted)}
+.doc-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+tr.extra td{background:var(--olive-soft)}
+table.cal td{white-space:normal}
+/* pie de pagina */
+footer{background:var(--olive-deep);color:#E4E8DA;font-size:.94rem}
+footer .wrap{padding-block:40px 18px;display:grid;gap:28px}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+footer h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:10px;border-bottom:2px solid var(--red);padding-bottom:6px;display:inline-block}
+footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.legal{border-top:1px solid rgba(255,255,255,.15);padding-top:14px;font-size:.82rem;opacity:.8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="emblem" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="3.2"/>
+    <circle cx="50" cy="50" r="39.5" fill="none" stroke="currentColor" stroke-width="3.2"/>
+    <g fill="currentColor">
+      <rect x="46.4" y="23" width="7.2" height="54"/>
+      <rect x="27" y="46.4" width="46" height="7.2"/>
+      <path d="M29 23h7v4a14 14 0 0 0 14 14v7a21 21 0 0 1-21-21z"/>
+      <path d="M71 23h-7v4a14 14 0 0 1-14 14v7a21 21 0 0 0 21-21z"/>
+      <path d="M29 77h7v-4a14 14 0 0 1 14-14v-7a21 21 0 0 0-21 21z"/>
+      <path d="M71 77h-7v-4a14 14 0 0 0-14-14v-7a21 21 0 0 1 21 21z"/>
+    </g>
+  </symbol>
+</svg>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="links">
+      <a href="https://www.frba.utn.edu.ar" target="_blank" rel="noopener">UTN.BA</a>
+      <a href="https://mail.google.com/mail" target="_blank" rel="noopener">Mail institucional</a>
+      <a href="https://guarani.frba.utn.edu.ar/autogestion" target="_blank" rel="noopener">SIU-Guaraní</a>
+    </div>
+    <form class="search" id="searchForm" role="search">
+      <label for="q" class="sr" style="position:absolute;left:-9999px">Buscar en el sitio</label>
+      <input id="q" type="search" placeholder="Buscar en el sitio">
+    </form>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <svg style="color:var(--olive)"><use href="#emblem"/></svg>
+      <span>
+        <span class="wordmark">UTN<span class="ba">.BA</span><span class="scd">.SCD</span></span>
+        <small>Secretaría de Consejo Directivo</small>
+      </span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menú</button>
+    <nav class="main" id="mainNav" data-open="false" aria-label="Principal">
+      <ul>
+        <li><a href="#autoridades">Autoridades</a></li>
+        <li><a href="#vision-mision">Visión y misión</a></li>
+        <li><a href="#consejeros">Consejeros</a></li>
+        <li><a href="#reglamento">Reglamento</a></li>
+        <li><a href="#comisiones">Comisiones</a></li>
+        <li><a href="#resoluciones">Resoluciones</a></li>
+        <li><a href="#formularios">Formularios</a></li>
+        <li><a href="#calendario">Calendario</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="band" aria-labelledby="pageTitle">
+  <svg class="mark" aria-hidden="true" style="color:#fff"><use href="#emblem"/></svg>
+  <div class="wrap">
+    <div class="crumbs" id="crumbs"><a href="#inicio">Inicio</a></div>
+    <span class="eyebrow" id="pageEyebrow">Facultad Regional Buenos Aires · UTN</span>
+    <h1 id="pageTitle">Secretaría de Consejo Directivo</h1>
+    <p id="pageLead">Asistimos al órgano de gobierno de la Facultad: organizamos las sesiones plenarias, los temarios, las comisiones y la publicación de sus resoluciones.</p>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="layout">
+      <div class="stack" id="view"></div>
+      <aside>
+        <div class="panel">
+          <h3>Próxima sesión plenaria</h3>
+          <div class="next" id="nextSession"></div>
+          <p class="muted" id="nextClose" style="margin-top:12px"></p>
+          <a class="btn ghost" href="#calendario" style="margin-top:14px">Ver calendario</a>
+        </div>
+        <div class="panel">
+          <h3>Accesos rápidos</h3>
+          <ul class="quick">
+            <li><a href="#formularios">Formularios modelo</a></li>
+            <li><a href="#reglamento">Reglamento Interno (Res. 1672/24)</a></li>
+            <li><a href="#comisiones">Comisiones internas</a></li>
+            <li><a href="https://frba.utn.edu.ar/elecciones/junta-electoral-local-elecciones/" target="_blank" rel="noopener">Elecciones de consejeros</a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcols">
+      <div>
+        <h4>Contacto</h4>
+        <p>Secretaría de Consejo Directivo<br>Universidad Tecnológica Nacional<br>Facultad Regional Buenos Aires<br>Medrano 951 (C1179AAQ) CABA<br>Tel: (54 11) 4867-7500</p>
+      </div>
+      <div>
+        <h4>La Secretaría</h4>
+        <ul>
+          <li><a href="#autoridades">Autoridades</a></li>
+          <li><a href="#vision-mision">Visión y misión</a></li>
+          <li><a href="#consejeros">Consejeros</a></li>
+          <li><a href="#comisiones">Comisiones</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Gestión</h4>
+        <ul>
+          <li><a href="#reglamento">Reglamento</a></li>
+          <li><a href="#resoluciones">Buscador de resoluciones</a></li>
+          <li><a href="#formularios">Formularios modelo</a></li>
+          <li><a href="#calendario">Calendario de sesiones</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Enlaces</h4>
+        <ul>
+          <li><a href="https://www.frba.utn.edu.ar" target="_blank" rel="noopener">Sitio UTN.BA</a></li>
+          <li><a href="https://frba.utn.edu.ar/consejo-directivo-3/" target="_blank" rel="noopener">Consejo Directivo en UTN.BA</a></li>
+          <li><a href="https://frba.utn.edu.ar/calendario-academico/" target="_blank" rel="noopener">Calendario académico</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 UTN Facultad Regional Buenos Aires · Secretaría de Consejo Directivo</span><span>Fuente normativa: Estatuto de la UTN y Reglamento Interno del Consejo Directivo (Res. 1672/24)</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const TODAY = (()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())})();
+const MES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const MESL = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const DIA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+// Ubicación de los PDF publicados. En Google Sites, reemplazar por la carpeta pública (p. ej. Google Drive) donde se suban.
+const DOC_BASE = "docs/";
+// Reuniones 2026 según la Secretaría (INFO CONSEJO DIRECTIVO 2026). Cierre de temario a las 14 hs.
+// tipo: "o" ordinaria, "e" extraordinaria. Archivos: nombre del PDF dentro de DOC_BASE ("" = aún no publicado).
+const SESIONES = [
+  {id:"I-rocd",  nombre:"I Reunión Ordinaria",       tipo:"o", c:[3,5],   s:[3,11],  sede:"Medrano", temario:"temario-I-rocd-2026-03-11.pdf",  acta:"acta-I-rocd-2026-03-11.pdf"},
+  {id:"II-rocd", nombre:"II Reunión Ordinaria",      tipo:"o", c:[4,10],  s:[4,15],  sede:"Campus",  temario:"temario-II-rocd-2026-04-15.pdf", acta:"acta-II-rocd-2026-04-15.pdf"},
+  {id:"III-rocd",nombre:"III Reunión Ordinaria",     tipo:"o", c:[5,7],   s:[5,13],  sede:"Medrano", temario:"temario-III-rocd-2026-05-13.pdf",acta:"acta-III-rocd-2026-05-13.pdf"},
+  {id:"I-recd",  nombre:"I Reunión Extraordinaria",  tipo:"e", c:null,    s:[6,24],  sede:"Medrano", temario:"temario-I-recd-2026-06-24.pdf",  acta:"acta-I-recd-2026-06-24.pdf"},
+  {id:"IV-rocd", nombre:"IV Reunión Ordinaria",      tipo:"o", c:[6,25],  s:[7,1],   sede:"Campus",  temario:"temario-IV-rocd-2026-07-01.pdf", acta:"acta-IV-rocd-2026-07-01.pdf"},
+  {id:"V-rocd",  nombre:"V Reunión Ordinaria",       tipo:"o", c:[8,6],   s:[8,18],  sede:"Medrano", temario:"temario-V-rocd-2026-08-18.pdf",  acta:"acta-V-rocd-2026-08-18.pdf"},
+  {id:"VI-rocd", nombre:"VI Reunión Ordinaria",      tipo:"o", c:[10,6],  s:[10,13], sede:"Campus",  temario:"temario-VI-rocd-2026-10-13.pdf", acta:"acta-VI-rocd-2026-10-13.pdf"},
+  {id:"VII-rocd",nombre:"VII Reunión Ordinaria",     tipo:"o", c:[11,11], s:[11,18], sede:"",        temario:"", acta:""},
+  {id:"VIII-rocd",nombre:"VIII Reunión Ordinaria",   tipo:"o", c:[12,10], s:[12,16], sede:"",        temario:"", acta:""}
+].map(x=>({...x, s:new Date(2026,x.s[0]-1,x.s[1]), c:x.c?new Date(2026,x.c[0]-1,x.c[1]):null}));
+
+// Detalle de cada Orden del Día: cantidad de asuntos por comisión y origen (sin datos personales) y temas institucionales.
+const DETALLE = {
+ "I-rocd":{acta:"VIII Reunión Ordinaria del 03/12/2025",
+  ens:{"Dirección de Alumnos":40,"Dirección de Títulos y Certificaciones":34,"Secretaría de Cultura y Extensión Universitaria":69,"Subsecretaría de Posgrado y Vínculo con la Investigación":61,"Casos especiales":10},
+  iyr:{"Dirección de Recursos Humanos":11,"Secretaría Académica":1,"Casos especiales":5},
+  pya:["Presentación de la Secretaría de Vinculación Institucional referente al expediente 3980040-1-24 (quedó en comisión)."],
+  pla:["Proyecto de resolución del consejero graduado Ing. Juan Manuel Aguirre Daud “Difusión cambio de nombre Aula Magna” (quedó en comisión).","Creación del Centro Tecnológico de Acción Climática y Sostenibilidad – Nexus Lab UTN FRBA (Secretaría de Cultura y Extensión Universitaria)."],
+  cyt:["Solicitud de ingreso/promoción en la Carrera de Investigador UTN (Secretaría de Ciencia, Tecnología e Innovación Productiva)."]},
+ "II-rocd":{acta:"I Reunión Ordinaria del 11/03/2026",
+  ens:{"Dirección de Alumnos":52,"Dirección de Títulos y Certificaciones":20,"Secretaría de Cultura y Extensión Universitaria":149,"Subsecretaría de Posgrado y Vínculo con la Investigación":32,"Casos especiales":6},
+  iyr:{"Dirección de Recursos Humanos":38,"Secretaría Académica":16,"Casos especiales":3},
+  pya:["Presentación de la Secretaría de Vinculación Institucional referente al expediente 3980040-1-24 (quedó en comisión)."],
+  pla:["Proyecto “Difusión cambio de nombre Aula Magna” (quedó en comisión)."],
+  cyt:["Aval a los informes anuales 2025 de centros y grupos de investigación."]},
+ "III-rocd":{acta:"II Reunión Ordinaria del 15/04/2026",
+  ens:{"Dirección de Alumnos":26,"Dirección de Títulos y Certificaciones":32,"Secretaría de Cultura y Extensión Universitaria":79,"Subsecretaría de Posgrado y Vínculo con la Investigación":39,"Casos especiales":10},
+  iyr:{"Dirección de Recursos Humanos":51,"Secretaría Académica":5,"Casos especiales":4},
+  pya:["Presentación de la Secretaría de Vinculación Institucional referente al expediente 3980040-1-24 (quedó en comisión)."],
+  pla:["Proyecto “Difusión cambio de nombre Aula Magna” (quedó en comisión).","Creación del Laboratorio de Informática Forense del Departamento de Ingeniería en Sistemas de Información.","Baja de la FRBA del consorcio SIED del Ciclo de Complementación Curricular – Licenciatura en Logística.","Creación del consorcio de la Tecnicatura Universitaria en Tecnologías Financieras y Mercado de Capitales, a distancia."],
+  cyt:["Convocatoria de proyectos de investigación 2026.","Solicitudes de ingreso/promoción en la Carrera de Investigador UTN."]},
+ "I-recd":{acta:"",puntos:["Informe de la Junta Electoral.","Conformación de las comisiones internas del Consejo Directivo."]},
+ "IV-rocd":{acta:"III Reunión Ordinaria del 13/05/2026 y I Reunión Extraordinaria del 24/06/2026",
+  ens:{"Dirección de Alumnos":153,"Dirección de Títulos y Certificaciones":45,"Secretaría de Cultura y Extensión Universitaria":166,"Subsecretaría de Posgrado y Vínculo con la Investigación":71,"Casos especiales":14},
+  iyr:{"Dirección de Recursos Humanos":26,"Secretaría Académica":10,"Casos especiales":7},
+  pya:["Presentación de la Secretaría de Vinculación Institucional referente al expediente 3980040-1-24 (quedó en comisión).","Donaciones a la Facultad: expedientes 4264/2026, 5911/2025, 5912/2025 y 6397/2025."],
+  pla:["Proyecto “Difusión cambio de nombre Aula Magna” (quedó en comisión).","Comisión ad hoc para seleccionar el candidato de la FRBA al “Premio Profesor Destacado” de la Academia Nacional de Ingeniería."],
+  cyt:["Solicitudes de ingreso/promoción en la Carrera de Investigadores en Ciencia y Tecnología.","2ª Convocatoria Viajes y Eventos Científico-Tecnológicos 2026."]},
+ "V-rocd":{acta:"IV Reunión Ordinaria del 01/07/2026",
+  ens:{"Dirección de Alumnos":106,"Dirección de Títulos y Certificaciones":22,"Secretaría de Cultura y Extensión Universitaria":44,"Subsecretaría de Posgrado y Vínculo con la Investigación":36,"Casos especiales":10},
+  iyr:{"Dirección de Recursos Humanos":28,"Secretaría Académica":7,"Casos especiales":2},
+  pya:["Presentación de la Secretaría de Vinculación Institucional referente al expediente 3980040-1-24 (quedó en comisión).","Donación a la Facultad: expediente 4752/2026."],
+  pla:["Proyecto “Difusión cambio de nombre Aula Magna” (quedó en comisión).","Baja del consorcio de la Licenciatura en Tecnología Educativa – Ciclo de Complementación Curricular, a distancia.","Creación del Observatorio de Inteligencia Artificial.","Modificación de la Comisión Local y Permanente de Evaluación y Seguimiento de Carrera Académica."],
+  cyt:["Solicitudes de ingreso/promoción en la Carrera de Investigadores en Ciencia y Tecnología."]},
+ "VI-rocd":{acta:"V Reunión Ordinaria del 18/08/2026",
+  ens:{"Dirección de Alumnos":224,"Dirección de Títulos y Certificaciones":13,"Secretaría de Cultura y Extensión Universitaria":153,"Subsecretaría de Posgrado y Vínculo con la Investigación":20,"Casos especiales":23},
+  iyr:{"Dirección de Recursos Humanos":55,"Secretaría Académica":22,"Casos especiales":3},
+  pya:["Presentación de la Secretaría de Vinculación Institucional referente al expediente 3980040-1-24 (quedó en comisión).","Donación a la Facultad: expediente 5273/2026."],
+  pla:["Proyecto “Difusión cambio de nombre Aula Magna” (quedó en comisión).","Actualización del Programa de Incorporación y Formación de Estudiantes para el Inicio a la Docencia.","Memorándum de entendimiento para la creación del Mozart Innovation Hub."],
+  cyt:["Referéndum de la Resolución de Decano Nº 5252/2026 (aval a postulación a becas doctorales para docentes).","Solicitudes de ingreso a la Carrera de Investigadores en Ciencia y Tecnología UTN."]}
+};
+
+const docLink = (file,label,fallback) => file ? `<a class="doc" href="${DOC_BASE}${file}" target="_blank" rel="noopener">${label}</a>` : `<span class="muted">${fallback}</span>`;
+const fmtS = d => `${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
+const fmt = d => `${DIA[d.getDay()]} ${d.getDate()} de ${MESL[d.getMonth()]}`;
+const nextIdx = SESIONES.findIndex(x=>x.s>=TODAY);
+
+const DOCENTES = [
+ ["Ingeniería Civil","MASCKAUCHAN, Marcelo Adrián","ROSA, Pedro Francisco Rafael"],
+ ["Ingeniería Eléctrica","HODES, Marcelo Ariel","CANDIA, Héctor Daniel"],
+ ["Ingeniería Electrónica","PESSANA, Franco Martín","FURFARO, Alejandro"],
+ ["Ingeniería Industrial","BERENGUER, Diego Roberto","SOLARZ, Leandro"],
+ ["Ingeniería Mecánica","CARNERO CISTAC, Lucio Francisco","SUPPO, Germán Gastón"],
+ ["Ingeniería Naval","ÁLVAREZ, José Oscar","FIGUEROA, Nancy Noemí"],
+ ["Ingeniería Química","ZANGRANDO, Agustina María Emilia","RODRÍGUEZ, María Cecilia"],
+ ["Ingeniería en Sistemas de Información","REINOSA, Enrique José","SACLIER, Lucas Javier"],
+ ["Ingeniería Textil","LÓPEZ, César Martín","OLIVERO, Marcelo Roberto"],
+ ["Ciencias Básicas","NAPOLI, Fernando Pablo","RICOTTI, Elisa Beatriz"],
+ ["Padrón General","RECCHINI, Jorge Carlos","LUCI, Eugenio"]
+];
+const ESTUDIANTES = [
+ ["Lista 3 – Franja Morada Tecnológica","SANTOS, Ana","LA GAMMA, Chiara"],
+ ["Lista 3 – Franja Morada Tecnológica","PORMI, Matías Ezequiel","ARIAS, Luciano Gabriel"],
+ ["Lista 3 – Franja Morada Tecnológica","HERMIDA, Sofía Milagros Delia","GARCÍA, Melina Belén"],
+ ["Lista 10 – Innovación Tecnológica","ESCALANTE GONZÁLEZ, Braian Víctor","GUGLIELMINO, Santiago"],
+ ["Lista 19 – 19 de Agosto","RIVAS, Malena","PALAVECINO, Sofía Ornella"]
+];
+const GRADUADOS = [
+ ["Lista 3 – Integración","GARCÍA CUNIGLIO, Débora Alicia","DE BELLA ABREU GOZZI, Tomás Uriel"],
+ ["Lista 3 – Integración","DELLA PITTIMA, Marcos Alberto","BRESSAN, Silvio Antonio"],
+ ["Lista 3 – Integración","SALDIVIA, Marcela Adriana","ESPÍNDOLA, Valeria Hebe"],
+ ["Lista 3 – Integración","SCARDIGLI, Mónica Graciela","RODRÍGUEZ LAMAS, José Luis"],
+ ["Lista 19 – 19 de Agosto","LÓPEZ BISIO, Martina Azul","AGUIRRE DAUD, Juan Manuel"]
+];
+const NODOCENTES = [["Lista 9","BONANNI, Pablo Fabián","SACK, María Eugenia"]];
+
+// Comisiones internas (Reglamento Interno, Res. CD 1672/24, arts. 12 a 18). Integración 2026.
+const COMISIONES = [
+ {n:"Enseñanza", art:"Art. 14", pres:"ZANGRANDO, Agustina María Emilia", miembros:[["Docentes","ZANGRANDO, Agustina María Emilia (presidenta); CARNERO CISTAC, Lucio Francisco; ÁLVAREZ, José Oscar","SUPPO, Germán Gastón; FIGUEROA, Nancy Noemí; RODRÍGUEZ, María Cecilia"],["Graduados","SCARDIGLI, Mónica Graciela","RODRÍGUEZ LAMAS, José Luis"],["Estudiantes","PORMI, Matías Ezequiel","LA GAMMA, Chiara"]],
+  comp:["Planes y programas de estudio.","Ingreso, inscripción, asistencia y promoción de alumnos; equivalencias y reválida de títulos.","Gestión de títulos, diplomas y certificados.","Asuntos de Posgrado.","Extensión universitaria y vinculación con graduados.","Todo asunto relacionado con la enseñanza, la docencia y el alumnado."]},
+ {n:"Interpretación y Reglamento", art:"Art. 16", pres:"MASCKAUCHAN, Marcelo Adrián", miembros:[["Docentes","MASCKAUCHAN, Marcelo Adrián (presidente); RECCHINI, Jorge Carlos","ROSA, Pedro Francisco Rafael; LUCI, Eugenio"],["Graduados","GARCÍA CUNIGLIO, Débora Alicia","BRESSAN, Silvio Antonio"],["Estudiantes","RIVAS, Malena","PALAVECINO, Sofía Ornella"],["Nodocentes","BONANNI, Pablo Fabián","SACK, María Eugenia"]],
+  comp:["Interpretación y reforma del Reglamento Interno y cuestiones de competencia.","Gobierno y régimen de funcionamiento de la Facultad.","Control de legitimidad y jurisdicción administrativa.","Juicio académico y régimen disciplinario.","Sanciones al personal administrativo, técnico, de servicios y maestranza.","Licencias y permisos del personal docente o administrativo.","Régimen de incompatibilidades.","Concursos, designaciones y renuncias de personal docente y auxiliar.","Todo asunto no comprendido en otras comisiones."]},
+ {n:"Presupuesto y Administración", art:"Art. 15", pres:"HODES, Marcelo Ariel", miembros:[["Docentes","HODES, Marcelo Ariel (presidente); LÓPEZ, César Martín","CANDIA, Héctor Daniel; OLIVERO, Marcelo Roberto"],["Graduados","DELLA PITTIMA, Marcos Alberto","DE BELLA ABREU GOZZI, Tomás Uriel"],["Estudiantes","SANTOS, Ana","GARCÍA, Melina Belén"]],
+  comp:["Adquisición y enajenación de bienes.","Percepción, inversión y manejo de fondos.","Preparación y adecuación del presupuesto de la Facultad.","Contabilidad, fiscalización y rendición de cuentas.","Todo asunto que suponga un gasto no autorizado previamente o la fiscalización de ingresos y egresos."]},
+ {n:"Planeamiento", art:"Art. 17", pres:"REINOSA, Enrique José", miembros:[["Docentes","REINOSA, Enrique José (presidente); BERENGUER, Diego Roberto","SOLARZ, Leandro; SACLIER, Lucas Javier"],["Graduados","SALDIVIA, Marcela Adriana","ESPÍNDOLA, Valeria Hebe"],["Estudiantes","HERMIDA, Sofía Milagros Delia","ARIAS, Luciano Gabriel"]],
+  comp:["Creación de nuevas carreras.","Planificación en los distintos rubros de la Facultad que requiera estudio especial.","Elaboración y actualización del Proyecto de Facultad."]},
+ {n:"Ciencia y Tecnología", art:"Art. 17 (2º)", pres:"NAPOLI, Fernando Pablo", miembros:[["Docentes","NAPOLI, Fernando Pablo (presidente); PESSANA, Franco Martín","FURFARO, Alejandro; RICOTTI, Elisa Beatriz"],["Graduados","LÓPEZ BISIO, Martina Azul","AGUIRRE DAUD, Juan Manuel"],["Estudiantes","ESCALANTE GONZÁLEZ, Braian Víctor","GUGLIELMINO, Santiago"]],
+  comp:["Prioridades estratégicas de ciencia, tecnología, innovación productiva, vinculación y formación de recursos humanos.","Actualización de la reglamentación de gestión de CyT, innovación y vinculación.","Creación de grupos y centros de I+D, sus informes anuales y funcionamiento.","Incorporaciones, evaluaciones y reconsideraciones de la Carrera del Investigador UTN.","Funcionamiento de centros y grupos UTN y FRBA."]}
+];
+const pairTable = (head,rows) => `<div class="table-wrap"><table><thead><tr><th>${head}</th><th>Titular</th><th>Suplente</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="muted-cell">${r[2]}</td></tr>`).join("")}</tbody></table></div>`;
+
+const ROUTES = {
+inicio:{t:"Secretaría de Consejo Directivo",e:"Facultad Regional Buenos Aires · UTN",l:"Asistimos al órgano de gobierno de la Facultad: organizamos las sesiones plenarias, los temarios, las comisiones y la publicación de sus resoluciones.",h:()=>`
+  <div class="tiles">
+    ${[["autoridades","Autoridades","Quiénes conducen la Secretaría"],["vision-mision","Visión y misión","El propósito de nuestra tarea"],["consejeros","Consejeros","Composición del Consejo por claustro"],["reglamento","Reglamento Interno","Res. CD Nº 1672/24"],["comisiones","Comisiones","Integración y competencia de las cinco comisiones"],["resoluciones","Buscador de resoluciones","Próximamente"],["formularios","Formularios modelo","Notas y proyectos tipo"],["calendario","Calendario","Plenarias, temarios y actas 2026"]].map(([h,a,b])=>`<a class="tile" href="#${h}"><h3>${a}</h3><span>${b}</span></a>`).join("")}
+  </div>
+  <div class="panel">
+    <span class="eyebrow">Cómo llega un tema al Consejo</span>
+    <h2 style="margin-top:6px">Del expediente a la resolución</h2>
+    <div class="table-wrap" style="margin-top:12px"><table>
+      <thead><tr><th>Paso</th><th>Qué ocurre</th><th>Responsable</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Presentación por escrito dirigida al Decano, por Mesa de Entradas, como proyecto de resolución, declaración, comunicado o solicitud de informes (arts. 32 y 34).</td><td>Área, claustro o consejero</td></tr>
+        <tr><td class="num">2</td><td>Giro a la comisión competente e informe al Consejo en la sesión siguiente (arts. 24 y 32).</td><td>Decano · Secretaría de Consejo Directivo</td></tr>
+        <tr><td class="num">3</td><td>Estudio del asunto y despacho por escrito, firmado por los miembros presentes (art. 25).</td><td>Comisión interna</td></tr>
+        <tr><td class="num">4</td><td>Inclusión del despacho en el Orden del Día, antes del cierre de temario a las 14 hs (art. 37).</td><td>Secretaría de Consejo Directivo</td></tr>
+        <tr><td class="num">5</td><td>Tratamiento y votación en la sesión plenaria (arts. 33 y 36).</td><td>Consejo Directivo</td></tr>
+        <tr><td class="num">6</td><td>Numeración, registro y rúbrica de la resolución por el Decano y el Secretario del Consejo (arts. 53 y 54).</td><td>Secretaría de Consejo Directivo</td></tr>
+      </tbody></table></div>
+  </div>`},
+
+autoridades:{t:"Autoridades",e:"La Secretaría",l:"Equipo de gestión de la Secretaría de Consejo Directivo de UTN.BA.",h:()=>`
+  <div class="people">
+    <article class="person"><div class="avatar">AB</div><span class="role">Secretario</span><h3>Ing. Andrés Bursztyn</h3>
+      <p class="muted">Conduce la Secretaría, coordina el temario de las sesiones plenarias y refrenda las resoluciones del Consejo Directivo.</p>
+      <a class="btn" href="https://www.linkedin.com/in/andresbursztyn/" target="_blank" rel="noopener">Perfil en LinkedIn ↗</a></article>
+    <article class="person"><div class="avatar">JR</div><span class="role">Directora de Aplicaciones Académicas</span><h3>Judith Ricciolini</h3>
+      <p class="muted">Gestiona las aplicaciones y los circuitos académico-administrativos vinculados a las decisiones del Consejo.</p></article>
+    <article class="person"><div class="avatar">BB</div><span class="role">Equipo de la Secretaría</span><h3>Bárbara Bortolotti</h3>
+      <p class="muted">Acompaña la organización de las sesiones, el seguimiento de expedientes y la atención a consejeros.</p></article>
+  </div>`},
+
+"vision-mision":{t:"Visión y misión",e:"La Secretaría",l:"Lo que nos proponemos y cómo lo hacemos.",h:()=>`
+  <div class="panel prose"><span class="eyebrow">Misión</span>
+    <p>Asistir al Consejo Directivo de la Facultad Regional Buenos Aires en el ejercicio de sus atribuciones estatutarias, garantizando que cada expediente llegue a la sesión plenaria en tiempo, con la documentación completa y el dictamen de la comisión que corresponda.</p>
+    <p>Registramos, protocolizamos y comunicamos las decisiones del Consejo para que docentes, estudiantes, graduados y personal no docente conozcan las normas que rigen la vida de la Facultad.</p></div>
+  <div class="panel prose"><span class="eyebrow">Visión</span>
+    <p>Ser una secretaría de gobierno universitario abierta y trazable, donde cualquier integrante de la comunidad pueda consultar una resolución, seguir el estado de un trámite y anticipar el calendario de sesiones sin intermediarios.</p></div>
+  <div class="panel"><span class="eyebrow">Valores de trabajo</span>
+    <div class="facts" style="margin-top:12px">
+      <div class="fact"><b>Legalidad</b><span class="muted">Cada acto se ajusta al Estatuto y a las ordenanzas del Consejo Superior.</span></div>
+      <div class="fact"><b>Transparencia</b><span class="muted">Temarios, actas y resoluciones accesibles para la comunidad.</span></div>
+      <div class="fact"><b>Previsibilidad</b><span class="muted">Calendario anual publicado con sus cierres de temario.</span></div>
+      <div class="fact"><b>Seguridad</b><span class="muted">Custodia de la documentación y de los datos personales que maneja el Consejo.</span></div>
+    </div></div>`},
+
+consejeros:{t:"Consejeros",e:"Integración del Consejo Directivo 2026",l:"El Consejo es presidido por el Decano y se integra con representantes de los cuatro claustros. Cada consejero titular tiene un suplente.",h:()=>`
+  <div class="facts">
+    <div class="fact"><b>${DOCENTES.length}</b><span class="muted">Consejeros docentes: uno por cada Departamento (10) y uno por el Padrón General</span></div>
+    <div class="fact"><b>${ESTUDIANTES.length}</b><span class="muted">Consejeros estudiantes</span></div>
+    <div class="fact"><b>${GRADUADOS.length}</b><span class="muted">Consejeros graduados</span></div>
+    <div class="fact"><b>${NODOCENTES.length}</b><span class="muted">Consejero nodocente</span></div>
+  </div>
+  <div class="panel"><h2>Claustro docente</h2><p class="muted" style="margin-bottom:12px">Elegidos por voto directo dentro de cada Departamento; el representante del Padrón General, por el padrón general de la Facultad (Reglamento Interno, art. 1º).</p>
+    ${pairTable("Departamento",DOCENTES)}</div>
+  <div class="panel"><h2>Claustro estudiantil</h2><p class="muted" style="margin-bottom:12px">Elegidos por voto directo dentro del claustro, por representación proporcional y mayor resto.</p>
+    ${pairTable("Agrupación",ESTUDIANTES)}</div>
+  <div class="panel"><h2>Claustro graduado</h2><p class="muted" style="margin-bottom:12px">Elegidos por voto directo dentro del claustro, por representación proporcional y mayor resto.</p>
+    ${pairTable("Lista",GRADUADOS)}</div>
+  <div class="panel"><h2>Claustro nodocente</h2>
+    ${pairTable("Lista",NODOCENTES)}</div>`},
+
+reglamento:{t:"Reglamento Interno",e:"Resolución CD Nº 1672/24",l:"Reglamento Interno del Consejo Directivo de la Facultad Regional Buenos Aires, aprobado por Resolución Nº 1672/24, que deroga la Resolución Nº 2730/12.",h:()=>`
+  <div class="facts">
+    <div class="fact"><b>8 sesiones</b><span class="muted">Mínimo de ordinarias entre el 1° de febrero y el 31 de diciembre (art. 28)</span></div>
+    <div class="fact"><b>½ + 1</b><span class="muted">Quórum para sesionar, que debe mantenerse durante la sesión (art. 31)</span></div>
+    <div class="fact"><b>11 a 23 hs</b><span class="muted">Horario de las reuniones; luego se pasa a cuarto intermedio (art. 29)</span></div>
+    <div class="fact"><b>2 / 4</b><span class="muted">Inasistencias consecutivas o alternadas sin causa que hacen cesar al consejero (art. 7)</span></div>
+  </div>
+  <div class="panel"><a class="btn" href="${DOC_BASE}reglamento-interno-res-1672-24.pdf" target="_blank" rel="noopener">Descargar el Reglamento Interno (PDF) ↗</a></div>
+  <div class="panel prose"><h2>Integración y funcionamiento</h2>
+    <p>Integran el Consejo el Decano, un representante docente por cada Departamento, un representante estudiante y uno graduado por cada dos Departamentos de Enseñanza y un representante nodocente. Con un número par de Departamentos, la representación docente suma un consejero elegido del padrón general de la Facultad (art. 1º).</p>
+    <p>Sólo tienen voz y voto los titulares y los suplentes en ejercicio del cargo titular. Con los titulares presentes, los suplentes tienen voz previa autorización del Cuerpo (art. 4º). El titular que no pueda asistir debe avisar en forma fehaciente al Decano y a su suplente (art. 8º).</p>
+    <p>Las sesiones son públicas salvo resolución fundada en contrario (art. 40). Las extraordinarias pueden convocarse en cualquier época del año, por el Decano o a pedido escrito de un tercio de los consejeros (art. 30).</p></div>
+  <div class="panel"><h2>Orden de la sesión</h2><p class="muted" style="margin:4px 0 14px">En toda sesión se sigue este orden (art. 38):</p>
+    <ol class="atrib">
+      <li>Apertura por el Presidente con el informe de consejeros presentes.</li>
+      <li>Informe del Decano y de los consejeros directivos.</li>
+      <li>Consideración y aprobación del acta de la sesión anterior, distribuida previamente en forma electrónica.</li>
+      <li>Comunicación de asuntos entrados.</li>
+      <li>Consultas, pedidos de informes y de pronto despacho, mociones de preferencia o sobre tablas (hasta 30 minutos).</li>
+      <li>Consideración del Orden del Día fijado por el Decano con los despachos de comisión.</li>
+      <li>Informe de Concursos.</li>
+      <li>Informe de Asesoría Letrada.</li>
+      <li>Informe de la Junta Electoral Local.</li>
+      <li>Tratamiento de temas sobre tablas.</li>
+    </ol></div>
+  <div class="panel prose"><h2>Presentación y tratamiento de asuntos</h2>
+    <p>Todo asunto dirigido al Consejo se remite al Decano, que lo gira a la comisión que corresponda e informa al Consejo en la sesión siguiente (art. 32). El Consejo sólo considera asuntos con despacho de comisión incluidos en el Orden del Día, salvo tratamiento sobre tablas, con preferencia o en comisión (art. 33).</p>
+    <p>Los proyectos se presentan por escrito como <b>resolución</b>, <b>declaración</b>, <b>comunicado</b> o <b>solicitud de informes</b> (art. 34). La moción sobre tablas requiere mayoría simple si el asunto está en comisión y dos tercios en caso contrario (art. 47).</p>
+    <p>Las sesiones y las resoluciones se numeran en forma correlativa; las extraordinarias llevan numeración independiente (art. 54). Las actas y documentos aprobados llevan la rúbrica del Decano y del Secretario del Consejo Directivo (art. 53).</p></div>
+  <div class="panel"><h2>Funciones del Consejo Directivo</h2><p class="muted" style="margin:4px 0 14px">Art. 3º:</p>
+    <ol class="atrib">
+      <li>Dictar disposiciones generales de gobierno para la Facultad Regional.</li>
+      <li>Velar por la aplicación del Estatuto Universitario en su ámbito.</li>
+      <li>Proponer planes de estudio y sus modificaciones, en coordinación con los Departamentos de Enseñanza.</li>
+      <li>Aprobar, observar o rechazar los programas de desarrollo curricular de los Departamentos.</li>
+      <li>Autorizar los certificados de estudios para la expedición de títulos.</li>
+      <li>Dar destino a los fondos asignados, fiscalizar su manejo por el Decano y rendir cuenta documentada a la Universidad.</li>
+      <li>Velar por la enseñanza y los exámenes y requerir al Decano informes sobre la formación de los estudiantes.</li>
+      <li>Proponer la designación de docentes y designar docentes interinos a propuesta de los Consejos Departamentales.</li>
+      <li>Resolver en apelación las resoluciones del Decano en la aplicación particular de ordenanzas o resoluciones generales.</li>
+      <li>Proponer al Consejo Superior la separación de docentes, con posible suspensión inmediata por dos tercios de sus miembros.</li>
+      <li>Sancionar a los profesores por incumplimiento de sus obligaciones.</li>
+      <li>Suspender o separar a sus miembros por dos tercios del total, por las causas del artículo 68 del Estatuto.</li>
+      <li>Acordar licencias a los profesores.</li>
+      <li>Reglamentar la docencia libre y el funcionamiento de cátedras paralelas.</li>
+      <li>Organizar el calendario académico de cada ciclo lectivo.</li>
+      <li>Presentar al Consejo Superior el proyecto de presupuesto anual.</li>
+      <li>Proponer al Consejo Superior los llamados a concurso de Profesores.</li>
+      <li>Llamar a concursos de JTP y Ayudantes de TP de primera.</li>
+      <li>Implementar la Carrera Académica.</li>
+      <li>Fijar las condiciones de admisibilidad y promoción de los alumnos.</li>
+      <li>Promover la extensión universitaria.</li>
+      <li>Proponer los representantes de la Universidad ante congresos y reuniones científicas.</li>
+    </ol>
+    <p class="muted" style="margin-top:16px">Fuente: Reglamento Interno del Consejo Directivo, Res. CD Nº 1672/24.</p></div>`},
+
+comisiones:{t:"Comisiones",e:"Comisiones internas · Reglamento Interno, arts. 11 a 26",l:"Los asuntos se giran a la comisión competente y llegan a la sesión plenaria con despacho escrito. Cada comisión elige su presidente y tiene quórum con un representante de cada claustro que la integra.",h:()=>`
+  <div class="list">
+    ${COMISIONES.map(c=>`<div class="panel com">
+      <div class="com-head"><h2>${c.n}</h2><span class="pill up">${c.art}</span></div>
+      <div class="com-grid">
+        <div style="min-width:0"><span class="role">Presidencia</span><p><b>${c.pres}</b></p>
+          <div class="table-wrap" style="margin-top:12px"><table><thead><tr><th>Claustro</th><th>Titulares</th><th>Suplentes</th></tr></thead><tbody>
+          ${c.miembros.map(m=>`<tr><td>${m[0]}</td><td>${m[1].split("; ").join("<br>")}</td><td class="muted-cell">${m[2].split("; ").join("<br>")}</td></tr>`).join("")}</tbody></table></div></div>
+        <div style="min-width:0"><span class="role">Competencia</span><ul class="plain dots">${c.comp.map(m=>`<li>${m}</li>`).join("")}</ul></div>
+      </div></div>`).join("")}
+  </div>
+  <p class="muted">El Decano es miembro nato de todas las comisiones, con voto. El Vicedecano y los demás consejeros pueden asistir con voz y sin voto (art. 26). Integración aprobada en la I Reunión Extraordinaria del 24/06/2026.</p>`},
+
+resoluciones:{t:"Buscador de resoluciones",e:"Próximamente",l:"Consulta pública de las resoluciones del Consejo Directivo por número, año, tema o comisión.",h:()=>`
+  <div class="soon">
+    <span class="pill next">En desarrollo</span>
+    <h2>Estamos digitalizando el archivo de resoluciones</h2>
+    <p class="muted" style="max-width:60ch">El buscador permitirá filtrar por número, año, sesión, comisión de origen y palabras clave, y abrir cada resolución protocolizada.</p>
+    <fieldset disabled aria-label="Vista previa del buscador">
+      <label>Número<input id="rNum" placeholder="Ej.: 1672"></label>
+      <label>Año<select id="rYear"><option>2026</option></select></label>
+      <label>Comisión<select id="rCom"><option>Todas</option></select></label>
+      <label>Palabras clave<input id="rKw" placeholder="Ej.: reglamento"></label>
+    </fieldset>
+  </div>`},
+formularios:{t:"Formularios modelo",e:"Presentaciones ante el Consejo",l:"Modelos de texto para presentar temas al Consejo Directivo. Copie el modelo, complételo y preséntelo por Mesa de Entradas antes del cierre del temario.",h:()=>`
+  <div class="list">${FORMS.map((f,i)=>`
+    <div class="row"><div><span class="code">MODELO ${String(i+1).padStart(2,"0")}</span><h3>${f.n}</h3><p>${f.d}</p></div>
+    <button class="btn ghost" type="button" data-copy="${i}">Copiar modelo</button></div>`).join("")}</div>`},
+
+calendario:{t:"Calendario 2026",e:"Reuniones plenarias y cierres de temario",l:"Las sesiones ordinarias se realizan los miércoles. El temario cierra 7 (siete) días antes de cada sesión ordinaria a las 14 hs.",h:()=>`
+  <div class="table-wrap"><table class="cal">
+    <thead><tr><th>Reunión</th><th>Cierre temario</th><th>Plenaria</th><th>Temario</th><th>Estado</th><th>Detalle completo</th><th>Acta</th></tr></thead>
+    <tbody>${SESIONES.map((x,i)=>{
+      const st = x.s<TODAY ? '<span class="pill done">Realizada</span>' : i===nextIdx ? '<span class="pill next">Próxima</span>' : '<span class="pill up">Programada</span>';
+      const ab = x.id.toUpperCase().replace("-"," ");
+      const closed = x.c ? x.c<=TODAY : true;
+      return `<tr class="${i===nextIdx?'is-next':''}${x.tipo==='e'?' extra':''}">
+        <td><b>${ab}</b>${x.tipo==='e'?'<br><span class="muted">Extraordinaria</span>':''}</td>
+        <td class="num">${x.c?fmtS(x.c):'—'}</td>
+        <td class="num"><b>${fmtS(x.s)}</b>${x.sede?`<br><span class="muted">${x.sede} · 19 hs</span>`:''}</td>
+        <td>${docLink(x.temario,"PDF", closed?"A cargar":"Tras el cierre")}</td>
+        <td>${st}</td>
+        <td>${DETALLE[x.id] ? `<a class="doc" href="#sesion-${x.id.toLowerCase()}">Ver detalle</a>` : `<span class="muted">${closed?"A cargar":"—"}</span>`}</td>
+        <td>${docLink(x.acta,"PDF", x.s<TODAY?"Pendiente":"—")}</td></tr>`}).join("")}
+    </tbody></table></div>
+  <p class="muted">ROCD: Reunión Ordinaria de Consejo Directivo. RECD: Reunión Extraordinaria de Consejo Directivo. Las extraordinarias se convocan sin cierre de temario y llevan numeración propia (Reglamento Interno, arts. 30 y 54).</p>`}
+};
+
+// Una vista de detalle por reunión con Orden del Día cargado.
+const COMN = {ens:"Comisión de Enseñanza",iyr:"Comisión de Interpretación y Reglamento",pya:"Comisión de Presupuesto y Administración",pla:"Comisión de Planeamiento",cyt:"Comisión de Ciencia y Tecnología"};
+SESIONES.forEach(x=>{
+  const d=DETALLE[x.id]; if(!d) return;
+  ROUTES["sesion-"+x.id.toLowerCase()] = {t:x.nombre, e:`Orden del Día · ${fmtS(x.s)}${x.sede?" · "+x.sede+" · 19 hs":""}`,
+    l:x.tipo==='e' ? "Reunión convocada fuera del calendario ordinario, con temario específico." : `Resumen de los asuntos incluidos en el Orden del Día. ${d.acta?"Se puso a consideración el acta de la "+d.acta+".":""}`,
+    crumb:`<a href="#calendario">Calendario</a> › ${x.nombre}`,
+    h:()=>{
+      const sum = o => Object.values(o).reduce((a,b)=>a+b,0);
+      const block = (k,o) => `<div class="panel"><div class="com-head"><h2>${COMN[k]}</h2><span class="pill up">${sum(o)} asuntos</span></div>
+        <div class="table-wrap" style="margin-top:10px"><table><thead><tr><th>Origen</th><th>Asuntos</th></tr></thead><tbody>
+        ${Object.entries(o).map(([a,b])=>`<tr><td>${a}</td><td class="num">${b}</td></tr>`).join("")}</tbody></table></div></div>`;
+      const temas = (k,arr) => `<div class="panel"><div class="com-head"><h2>${COMN[k]}</h2><span class="pill up">${arr.length} ${arr.length===1?"tema":"temas"}</span></div>
+        <ul class="plain dots" style="margin-top:10px">${arr.map(t=>`<li>${t}</li>`).join("")}</ul></div>`;
+      const docs = `<div class="panel doc-row">${docLink(x.temario,"Orden del Día (PDF)","Orden del Día a cargar")} ${docLink(x.acta,"Acta (PDF)","Acta pendiente")}</div>`;
+      if(x.tipo==='e') return docs + `<div class="panel"><h2>Orden del Día</h2><ol class="atrib" style="margin-top:10px">${d.puntos.map(p=>`<li>${p}</li>`).join("")}</ol></div>`;
+      const total = sum(d.ens)+sum(d.iyr)+d.pya.length+d.pla.length+d.cyt.length;
+      return docs + `
+        <div class="facts">
+          <div class="fact"><b>${total}</b><span class="muted">Asuntos con despacho de comisión</span></div>
+          <div class="fact"><b>${sum(d.ens)}</b><span class="muted">En Enseñanza</span></div>
+          <div class="fact"><b>${sum(d.iyr)}</b><span class="muted">En Interpretación y Reglamento</span></div>
+        </div>
+        <div class="panel"><h2>Orden del Día</h2><ol class="atrib" style="margin-top:10px">
+          <li>Informe del Sr. Decano.</li><li>Informe de las Secretarías.</li><li>Informe de los Sres. Consejeros.</li>
+          <li>Aprobación del acta de la ${d.acta}.</li><li>Tratamiento de temas sobre tablas.</li><li>Informe de Comisiones (detalle a continuación).</li>
+          <li>Asesoría Letrada.</li><li>Junta Electoral.</li></ol></div>
+        ${block("ens",d.ens)}${block("iyr",d.iyr)}${temas("pya",d.pya)}${temas("pla",d.pla)}${temas("cyt",d.cyt)}
+        <p class="muted">Los asuntos individuales (alumnos, docentes y expedientes) figuran en el Orden del Día completo en PDF.</p>`;
+    }};
+});
+
+const FORMS = [
+ {n:"Nota de elevación de tema al Consejo",d:"Para que un área, Departamento o claustro solicite el tratamiento de un asunto.",
+  t:`Buenos Aires, [fecha]\n\nAl Señor Decano y Presidente del Consejo Directivo\nFacultad Regional Buenos Aires – UTN\nS / D\n\nMe dirijo a usted, y por su intermedio al Consejo Directivo, a fin de solicitar el tratamiento del siguiente tema: [descripción].\n\nFundamentos: [antecedentes y motivos].\nDocumentación adjunta: [detalle].\n\nSin otro particular, saludo a usted atentamente.\n\n[Firma, aclaración, cargo y área]`},
+ {n:"Proyecto de resolución",d:"Estructura de visto, considerando y resuelve para proyectos que se elevan a comisión.",
+  t:`VISTO\n[expediente o nota que origina el trámite], y\n\nCONSIDERANDO:\nQue [antecedente 1].\nQue [antecedente 2].\nQue la Comisión de [nombre] aconseja [dictamen].\nQue el dictado de la medida se efectúa en uso de las atribuciones conferidas por el Estatuto Universitario.\n\nPor ello,\nEL CONSEJO DIRECTIVO DE LA FACULTAD REGIONAL BUENOS AIRES\nRESUELVE:\n\nARTÍCULO 1º.- [disposición].\nARTÍCULO 2º.- Regístrese. Comuníquese y archívese.`},
+ {n:"Propuesta de designación docente interina",d:"Propuesta del Consejo Departamental para designar docentes interinos.",
+  t:`Departamento de [nombre]\n\nEl Consejo Departamental propone la designación interina de:\nApellido y nombre: [ ]\nDNI: [ ]\nAsignatura: [ ]\nCargo y dedicación: [ ]\nPeríodo: desde [ ] hasta [ ]\nMotivo: [vacante / licencia / ampliación]\n\nActa del Consejo Departamental Nº [ ] de fecha [ ].\n\n[Firma del Director de Departamento]`},
+ {n:"Solicitud de licencia docente",d:"Pedido de licencia de profesores conforme a la reglamentación vigente.",
+  t:`Buenos Aires, [fecha]\n\nAl Consejo Directivo\nFacultad Regional Buenos Aires – UTN\n\nSolicito licencia [con / sin goce de haberes] en el cargo de [cargo] de la asignatura [ ], Departamento de [ ], desde el [ ] hasta el [ ], por el siguiente motivo: [ ].\n\nPropongo como reemplazo a: [ ].\n\n[Firma y aclaración]`},
+ {n:"Recurso de apelación ante el Consejo",d:"Para apelar una resolución del Decano en la aplicación particular de una norma general.",
+  t:`Buenos Aires, [fecha]\n\nAl Consejo Directivo\nFacultad Regional Buenos Aires – UTN\n\n[Apellido y nombre], [claustro / DNI], con domicilio en [ ], interpone recurso de apelación contra la Resolución de Decanato Nº [ ] de fecha [ ], notificada el [ ].\n\nHechos: [ ].\nFundamentos: [norma aplicada y agravios].\nPetitorio: Se revoque [ ].\n\n[Firma]`}
+];
+
+const view=document.getElementById("view"), nav=document.getElementById("mainNav"), btn=document.getElementById("menuBtn");
+// Navegación interna sin enlaces #ancla: Google Sites intercepta los <a href> del bloque incorporado,
+// así que los enlaces internos se convierten en data-go y se resuelven aquí, antes que cualquier otro manejador.
+function currentHash(){ try{ return (location.hash||"").slice(1); }catch(_){ return ""; } }
+function go(key){ render(key); try{ history.replaceState(null,"","#"+key); }catch(_){} }
+function wireLinks(root){
+  (root||document).querySelectorAll('a[href^="#"]').forEach(a=>{
+    const key=a.getAttribute("href").slice(1);
+    if(!ROUTES[key]) return;
+    a.dataset.go=key; a.removeAttribute("href"); a.removeAttribute("target");
+    a.setAttribute("role","link"); a.tabIndex=0;
+  });
+}
+function onGo(e){
+  const t=e.target && e.target.nodeType===1 ? e.target : e.target && e.target.parentElement;
+  const a=t && t.closest("[data-go]"); if(!a) return;
+  if(e.type==="keydown" && e.key!=="Enter" && e.key!==" ") return;
+  e.preventDefault(); e.stopPropagation(); go(a.dataset.go);
+}
+window.addEventListener("click",onGo,true);
+window.addEventListener("keydown",onGo,true);
+function render(k){
+  let key=k||currentHash()||"inicio"; if(!ROUTES[key]) key="inicio";
+  const r=ROUTES[key];
+  document.getElementById("pageTitle").textContent=r.t;
+  document.getElementById("pageEyebrow").textContent=r.e;
+  document.getElementById("pageLead").textContent=r.l;
+  document.getElementById("crumbs").innerHTML = key==="inicio" ? '<a href="#inicio">Inicio</a>' : `<a href="#inicio">Inicio</a> › ${r.crumb||r.t}`;
+  view.innerHTML=r.h();
+  wireLinks(document);
+  nav.querySelectorAll("a").forEach(a=>{ if(a.dataset.go===key || (key.startsWith("sesion-") && a.dataset.go==="calendario")) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  nav.dataset.open="false"; btn.setAttribute("aria-expanded","false");
+  if(key!=="inicio") window.scrollTo({top:0});
+}
+window.addEventListener("hashchange",()=>render());
+btn.addEventListener("click",()=>{const o=nav.dataset.open==="true";nav.dataset.open=String(!o);btn.setAttribute("aria-expanded",String(!o))});
+
+// próxima sesión
+(function(){
+  const box=document.getElementById("nextSession"), cl=document.getElementById("nextClose");
+  if(nextIdx<0){box.innerHTML='<p class="muted">Calendario 2027 a publicar.</p>';return}
+  const x=SESIONES[nextIdx];
+  box.innerHTML=`<div class="date-chip"><b>${x.s.getDate()}</b><i>${MES[x.s.getMonth()]}</i></div><div><b>${x.nombre}</b><br><span class="muted">${fmt(x.s)}${x.sede?" · "+x.sede:""} · 19 hs</span></div>`;
+  if(!x.c){cl.textContent="Reunión extraordinaria: sin cierre de temario.";return}
+  const days=Math.round((x.c-TODAY)/864e5);
+  cl.textContent = days>0 ? `Cierre de temario: ${fmt(x.c)} a las 14 hs (faltan ${days} días).` : days===0 ? `El temario cierra hoy a las 14 hs.` : `El temario de esta reunión cerró el ${fmt(x.c)}.`;
+})();
+
+// copiar modelos
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,2200)}
+view.addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy]"); if(!b) return;
+  const txt=FORMS[+b.dataset.copy].t;
+  const fallback=()=>{const ta=document.createElement("textarea");ta.value=txt;ta.style.width="100%";ta.rows=10;ta.id="copy-"+b.dataset.copy;b.closest(".row").after(ta);ta.select();toast("Seleccioná el texto y copialo")};
+  try{navigator.clipboard.writeText(txt).then(()=>toast("Modelo copiado"),fallback)}catch(_){fallback()}
+});
+
+// búsqueda simple entre secciones
+const runSearch=e=>{
+  e.preventDefault(); const q=document.getElementById("q").value.trim().toLowerCase(); if(!q) return;
+  const hit=Object.entries(ROUTES).find(([k,r])=>(r.t+" "+r.l+" "+r.h()).toLowerCase().includes(q));
+  if(hit){go(hit[0]);toast("Resultado en: "+hit[1].t)} else toast("Sin resultados para “"+q+"”");
+};
+document.getElementById("searchForm").addEventListener("submit",runSearch);
+document.getElementById("q").addEventListener("keydown",e=>{ if(e.key==="Enter") runSearch(e); });
+render();
+</script>
+
+</body></html>
