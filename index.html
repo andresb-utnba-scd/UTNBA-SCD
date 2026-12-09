@@ -332,7 +332,7 @@ const SESIONES = [
   {id:"V-rocd",  nombre:"V Reunión Ordinaria",       tipo:"o", c:[8,6],   s:[8,18],  sede:"Medrano", temario:"temario-V-rocd-2026-08-18.pdf",  acta:"acta-V-rocd-2026-08-18.pdf"},
   {id:"VI-rocd", nombre:"VI Reunión Ordinaria",      tipo:"o", c:[10,6],  s:[10,13], sede:"Campus",  temario:"temario-VI-rocd-2026-10-13.pdf", acta:"acta-VI-rocd-2026-10-13.pdf"},
   {id:"VII-rocd",nombre:"VII Reunión Ordinaria",     tipo:"o", c:[11,11], s:[11,18], sede:"",        temario:"", acta:""},
-  {id:"VIII-rocd",nombre:"VIII Reunión Ordinaria",   tipo:"o", c:[12,10], s:[12,16], sede:"",        temario:"", acta:""}
+  {id:"VIII-rocd",nombre:"VIII Reunión Ordinaria",   tipo:"o", c:[12,10], s:[12,22], sede:"Campus",        temario:"", acta:""}
 ].map(x=>({...x, s:new Date(2026,x.s[0]-1,x.s[1]), c:x.c?new Date(2026,x.c[0]-1,x.c[1]):null}));
 
 // Detalle de cada Orden del Día: cantidad de asuntos por comisión y origen (sin datos personales) y temas institucionales.
